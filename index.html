@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="JS Cookies — freshly baked, chunky cookies made to order.">
+<title>JS Cookies | Freshly Baked Happiness</title>
+<style>
+:root{--cream:#fff8ed;--paper:#fffdf8;--brown:#3c2418;--choc:#6d4029;--caramel:#c77c45;--pink:#f4d8cb;--muted:#826e60;--line:#eadbc9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--brown);font-family:Georgia,'Times New Roman',serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:1.55rem;font-weight:bold;letter-spacing:-1px}.brand span{color:var(--caramel)}
+.navlinks{display:flex;gap:26px;font:600 .9rem Arial,sans-serif;color:var(--muted)}.navlinks a:hover{color:var(--caramel)}
+.cart-pill{border:1px solid var(--line);border-radius:30px;padding:10px 15px;font:700 .85rem Arial,sans-serif;background:white}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:68px 0 72px}
+.kicker{font:800 .72rem Arial,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:var(--caramel)}
+h1{font-size:clamp(3rem,6vw,5.2rem);line-height:.98;letter-spacing:-3px;margin:16px 0}
+h1 em{font-style:italic;color:var(--choc)}
+.lead{font:1.05rem/1.75 Arial,sans-serif;color:var(--muted);max-width:510px}
+.btn{display:inline-block;background:var(--brown);color:white;padding:15px 22px;border:0;border-radius:5px;font:700 .88rem Arial,sans-serif;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--caramel);transform:translateY(-2px)}
+.btn.light{background:white;color:var(--brown);border:1px solid var(--line)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-photo{min-height:420px;border-radius:48% 48% 12px 12px;overflow:hidden;position:relative;background:linear-gradient(145deg,#d5a477,#70432e);display:grid;place-items:center}
+.hero-photo img{width:100%;height:100%;min-height:420px;object-fit:cover;position:absolute;inset:0}
+.photo-label{position:absolute;bottom:20px;left:20px;background:var(--paper);padding:13px 17px;border-radius:4px;font-style:italic;box-shadow:0 5px 20px #32180e30}
+
+/* Soft cookie-shop decorations */
+.hero{position:relative;isolation:isolate}
+.hero:before,.hero:after{position:absolute;z-index:-1;pointer-events:none;opacity:.20;font-size:clamp(2rem,4vw,3.6rem);filter:saturate(.8)}
+.hero:before{content:"🍪";left:-22px;top:34px;transform:rotate(-18deg)}
+.hero:after{content:"🍪";right:-18px;bottom:30px;transform:rotate(17deg)}
+#cookies{position:relative;isolation:isolate}
+#cookies:before,#cookies:after{content:"✦";position:absolute;color:#c77c45;opacity:.35;font-size:2.2rem;pointer-events:none}
+#cookies:before{left:1%;top:22%}#cookies:after{right:1%;bottom:13%;font-size:2.8rem}
+.product{transition:transform .22s ease,box-shadow .22s ease}
+.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #55351b12}
+.product img{transition:transform .35s ease}.product:hover img{transform:scale(1.025)}
+.section{padding:65px 0}.section-head{text-align:center;margin-bottom:32px}.section-head h2{font-size:2.5rem;margin:10px 0}.section-head p{font: .95rem/1.6 Arial,sans-serif;color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.product img{width:100%;height:220px;object-fit:cover;display:block;background:#e6c6a7}
+.product-body{padding:20px}.product h3{font-size:1.35rem;margin:0 0 8px}.product p{font: .88rem/1.55 Arial,sans-serif;color:var(--muted);min-height:42px;margin:0 0 17px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.price{font:800 1.05rem Arial,sans-serif}.add{background:var(--pink);color:var(--brown);border:0;border-radius:4px;padding:10px 13px;font:700 .82rem Arial,sans-serif;cursor:pointer}.add:hover{background:#eac0ad}
+.order-area{background:#f4e5d4;padding:65px 0}.order-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:start}
+.order-copy h2{font-size:2.5rem;margin:10px 0}.order-copy p{font: .95rem/1.7 Arial,sans-serif;color:var(--muted)}
+.order-box{background:var(--paper);padding:25px;border:1px solid var(--line);border-radius:9px}
+.order-box h3{margin:0 0 16px;font-size:1.4rem}.order-lines{font: .9rem/1.6 Arial,sans-serif;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:15px}
+.total{display:flex;justify-content:space-between;font:800 1rem Arial,sans-serif;margin-bottom:18px}
+label{display:block;font:700 .8rem Arial,sans-serif;margin:14px 0 6px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:5px;background:white;padding:12px;color:var(--brown);font: .9rem Arial,sans-serif}
+textarea{min-height:75px;resize:vertical}.small{font: .76rem/1.5 Arial,sans-serif;color:var(--muted);margin-top:12px}
+.notice{background:#fff5e7;border-left:3px solid var(--caramel);padding:12px 14px;font: .8rem/1.5 Arial,sans-serif;color:var(--muted);margin-top:15px}
+footer{background:var(--brown);color:#f9ead9;padding:32px 0;font: .85rem Arial,sans-serif}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#d4b9a2}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--brown);color:white;padding:13px 18px;border-radius:6px;font: .88rem Arial,sans-serif;transition:.25s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:45px 0}.hero-photo,.hero-photo img{min-height:300px}.products{grid-template-columns:1fr}.product img{height:235px}.order-grid{grid-template-columns:1fr}.section{padding:48px 0}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#">JS <span>COOKIES</span></a>
+<div class="navlinks"><a href="#cookies">Our cookies</a><a href="#ordering">How to order</a><a href="#contact">Contact</a></div>
+<a class="cart-pill" href="#ordering">Your order: <span id="cartCount">0</span></a>
+</nav></div></header>
+<main>
+<section class="wrap hero">
+<div>
+<div class="kicker">Freshly baked • Made with love</div>
+<h1>A little bit of <em>cookie</em> heaven.</h1>
+<p class="lead">Welcome to JS Cookies — your home for delicious, chunky cookies. Pick your favourites and treat yourself to something freshly baked.</p>
+<div class="hero-actions"><a class="btn" href="#cookies">Explore the menu</a><a class="btn light" href="#ordering">How ordering works</a></div>
+</div>
+<div class="hero-photo">
+<img src="assets/classic-cookie.jpg" alt="Freshly baked chocolate chip cookies">
+<div class="photo-label">Baked for your happy moments ♡</div>
+</div>
+</section>
+<section class="section wrap" id="cookies">
+<div class="section-head"><div class="kicker">The good stuff</div><h2>Meet the cookies</h2><p>Choose your favourites and add them to your order.</p></div>
+<div class="products">
+<article class="product"><img src="assets/classic-cookie.jpg" alt="Classic chocolate chip cookies"><div class="product-body"><h3>Classic Choc Chip</h3><p>Golden, soft-centred cookies with milk chocolate chips.</p><div class="product-bottom"><span class="price">£1.55</span><button class="add" data-name="Classic Choc Chip" data-price="1.55">Add to order +</button></div></div></article>
+<article class="product"><img src="assets/white-chocolate-cookie.jpg" alt="White chocolate chip cookies"><div class="product-body"><h3>White Chocolate Chip</h3><p>Chunky cookies packed with sweet white chocolate chips.</p><div class="product-bottom"><span class="price">£1.79</span><button class="add" data-name="White Chocolate Chip" data-price="1.79">Add to order +</button></div></div></article>
+<article class="product"><img src="assets/mm-cookie.jpg" alt="M and M cookies"><div class="product-body"><h3>M&amp;M Cookie</h3><p>A colourful cookie filled with crunchy chocolate sweets.</p><div class="product-bottom"><span class="price">£1.59</span><button class="add" data-name="M&amp;M Cookie" data-price="1.59">Add to order +</button></div></div></article>
+<article class="product"><img src="assets/double-chocolate-cookie.jpg" alt="Double chocolate chunk cookies"><div class="product-body"><h3>Double Chunk Chocolate</h3><p>Rich cookies loaded with extra milk chocolate chunks.</p><div class="product-bottom"><span class="price">£1.99</span><button class="add" data-name="Double Chunk Chocolate" data-price="1.99">Add to order +</button></div></div></article>
+</div>
+<p class="small" style="text-align:center">Prices shown are proposed menu prices. Confirm portion sizes, recipes and allergen information with an adult before taking orders.</p>
+</section>
+<section class="order-area" id="ordering"><div class="wrap order-grid">
+<div class="order-copy"><div class="kicker">Easy as one, two, bake</div><h2>How to order</h2><p>1. Choose your cookies from the menu.<br>2. Add them to your order.<br>3. Send your order request using the agreed contact method.<br>4. Your order is only confirmed once an adult-managed business contact has replied.</p><p>Cash on delivery can be arranged for approved local orders. Card payments are not available through this page yet.</p>
+<div id="contact" style="margin-top:24px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:8px">
+<h3 style="margin:0 0 8px;font-size:1.35rem">Contact JS Cookies 🍪</h3>
+<p style="margin:0 0 12px">Questions or ready to order? Give us a call or send us a text.</p>
+<p style="font:700 1.15rem Arial,sans-serif;margin:0 0 14px"><a href="tel:+447519006524">+44 7519 006524</a></p>
+<div class="hero-actions" style="margin-top:0"><a class="btn" href="tel:+447519006524">Call us</a><a class="btn light" href="sms:+447519006524">Text us</a></div>
+<p class="small">Please wait for confirmation before treating an order as accepted. Local orders and delivery arrangements are subject to availability.</p>
+</div></div>
+<div class="order-box"><h3>Your cookie order 🍪</h3><div class="order-lines" id="orderLines">Your basket is empty. Add some cookies from the menu!</div><div class="total"><span>Estimated total</span><span id="total">£0.00</span></div>
+<label for="customer">Customer first name</label><input id="customer" placeholder="First name only">
+<label for="area">Delivery area (no full address here)</label><input id="area" placeholder="e.g. Hebburn">
+<label for="notes">Order notes (optional)</label><textarea id="notes" placeholder="Anything else we should know?"></textarea>
+<button class="btn" id="makeOrder" style="width:100%;margin-top:16px">Prepare order request</button>
+<p class="small">This page does not take card payments, send orders or notify you automatically. It only prepares an order summary for copying. A parent/guardian must manage customer details, payment and delivery arrangements.</p>
+<div class="notice"><strong>Before taking public orders:</strong> Get an adult to help with food-business registration, food hygiene, allergen information, safe delivery arrangements and the final prices. Never publish a home address.</div>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><div><strong>JS COOKIES</strong><br><small>A little bit of cookie heaven.</small></div><small>Menu prices shown · Orders by arrangement</small></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const basket={};const money=n=>'£'+n.toFixed(2);
+const lines=document.getElementById('orderLines'),total=document.getElementById('total'),count=document.getElementById('cartCount');
+function render(){let keys=Object.keys(basket);let qty=keys.reduce((s,k)=>s+basket[k].qty,0);let sum=keys.reduce((s,k)=>s+basket[k].qty*basket[k].price,0);count.textContent=qty;total.textContent=money(sum);lines.innerHTML=keys.length?keys.map(k=>`${basket[k].qty} × ${k} — ${money(basket[k].qty*basket[k].price)}`).join('<br>'):'Your basket is empty. Add some cookies from the menu!';}
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{let n=b.dataset.name,p=Number(b.dataset.price);basket[n]??={qty:0,price:p};basket[n].qty++;render();toast(n+' added to your order!');}));
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100);}
+document.getElementById('makeOrder').addEventListener('click',()=>{let keys=Object.keys(basket);if(!keys.length){toast('Add a cookie to your order first.');return;}let customer=document.getElementById('customer').value.trim();let area=document.getElementById('area').value.trim();if(!customer||!area){toast('Please add your first name and delivery area.');return;}let sum=keys.reduce((s,k)=>s+basket[k].qty*basket[k].price,0);let msg='JS COOKIES — ORDER REQUEST\nName: '+customer+'\nDelivery area: '+area+'\n'+keys.map(k=>basket[k].qty+' x '+k).join('\n')+'\nEstimated total: '+money(sum)+'\nPayment preference: Cash on delivery (to be confirmed)\nNotes: '+document.getElementById('notes').value+'\n\nPlease confirm availability and arrangements.';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(()=>toast('Order summary copied! Share it with the adult managing orders.')).catch(()=>window.prompt('Copy this order request:',msg));}else{window.prompt('Copy this order request:',msg);}});
+render();
+</script>
+</body>
+</html>
