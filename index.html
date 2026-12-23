@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Compact image-free JS Cookies layout. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="JS Cookies — freshly baked, chunky cookies made to order.">
@@ -26,18 +27,6 @@ h1 em{font-style:italic;color:var(--choc)}
 .hero-photo{min-height:420px;border-radius:48% 48% 12px 12px;overflow:hidden;position:relative;background:linear-gradient(145deg,#d5a477,#70432e);display:grid;place-items:center}
 .hero-photo img{width:100%;height:100%;min-height:420px;object-fit:cover;position:absolute;inset:0}
 .photo-label{position:absolute;bottom:20px;left:20px;background:var(--paper);padding:13px 17px;border-radius:4px;font-style:italic;box-shadow:0 5px 20px #32180e30}
-
-/* Soft cookie-shop decorations */
-.hero{position:relative;isolation:isolate}
-.hero:before,.hero:after{position:absolute;z-index:-1;pointer-events:none;opacity:.20;font-size:clamp(2rem,4vw,3.6rem);filter:saturate(.8)}
-.hero:before{content:"🍪";left:-22px;top:34px;transform:rotate(-18deg)}
-.hero:after{content:"🍪";right:-18px;bottom:30px;transform:rotate(17deg)}
-#cookies{position:relative;isolation:isolate}
-#cookies:before,#cookies:after{content:"✦";position:absolute;color:#c77c45;opacity:.35;font-size:2.2rem;pointer-events:none}
-#cookies:before{left:1%;top:22%}#cookies:after{right:1%;bottom:13%;font-size:2.8rem}
-.product{transition:transform .22s ease,box-shadow .22s ease}
-.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #55351b12}
-.product img{transition:transform .35s ease}.product:hover img{transform:scale(1.025)}
 .section{padding:65px 0}.section-head{text-align:center;margin-bottom:32px}.section-head h2{font-size:2.5rem;margin:10px 0}.section-head p{font: .95rem/1.6 Arial,sans-serif;color:var(--muted)}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .product{background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow:hidden}
@@ -57,6 +46,79 @@ footer{background:var(--brown);color:#f9ead9;padding:32px 0;font: .85rem Arial,s
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#d4b9a2}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--brown);color:white;padding:13px 18px;border-radius:6px;font: .88rem Arial,sans-serif;transition:.25s;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:45px 0}.hero-photo,.hero-photo img{min-height:300px}.products{grid-template-columns:1fr}.product img{height:235px}.order-grid{grid-template-columns:1fr}.section{padding:48px 0}h1{letter-spacing:-2px}}
+
+/* JS Cookies playful bakery refresh */
+:root{--cream:#fff7e9;--paper:#fffdf7;--brown:#392116;--choc:#70412a;--caramel:#c77b43;--pink:#f5d7c9;--muted:#806b5c;--line:#ead7c1;--butter:#f6dfaa;--mint:#dce9d7}
+body{background:radial-gradient(circle at 8% 18%,#f8e5c7 0 7px,transparent 8px),radial-gradient(circle at 92% 34%,#f3d8c5 0 9px,transparent 10px),var(--cream);background-size:180px 180px,230px 230px,auto}
+header{background:#fffdf7ed;backdrop-filter:blur(12px)}
+.brand{font-size:1.65rem}.brand span{color:#bd713d}
+.cart-pill{border:1px solid #e4c8a8;background:#fff9ef;border-radius:999px;box-shadow:0 4px 12px #6b3d1b10}
+.hero{position:relative;padding-top:82px;padding-bottom:100px}
+.hero:before{content:'✦';position:absolute;left:-22px;top:65px;color:#d79a62;font-size:2rem;opacity:.7;transform:rotate(-15deg)}
+.hero:after{content:'♡';position:absolute;right:2%;bottom:42px;color:#d58b62;font-size:2.4rem;transform:rotate(12deg)}
+.kicker{color:#b96f3c}
+h1{font-size:clamp(3.2rem,6.2vw,5.5rem);text-wrap:balance}
+.hero-photo{border-radius:46% 46% 28px 28px;box-shadow:0 22px 45px #5c321c20;border:8px solid #fff9ef}
+.photo-label{border-radius:18px 18px 18px 4px}
+.btn{border-radius:999px;padding:15px 24px;box-shadow:0 5px 0 #26150f14}
+.btn.light{border-radius:999px}
+.section{position:relative}
+.section-head{position:relative}
+.section-head:after{content:'🍪  ✦  🍪';display:block;color:#c17a47;font-size:1.15rem;letter-spacing:9px;margin-top:14px}
+.products{gap:24px}
+.product{border-radius:20px;box-shadow:0 10px 28px #6a3e2010;transition:transform .22s,box-shadow .22s}
+.product:hover{transform:translateY(-5px);box-shadow:0 16px 32px #6a3e2020}
+.product img{height:245px}
+.product-body{padding:23px}
+.add{border-radius:999px;padding:11px 16px;transition:transform .18s,background .18s}
+.add:hover{transform:translateY(-2px)}
+.order-area{background:linear-gradient(135deg,#f5e3ce,#f8ead9 55%,#f1ddc7);position:relative;overflow:hidden}
+.order-box{border-radius:20px;box-shadow:0 14px 36px #6a3e2014}
+#contact{border-radius:16px!important;background:#fffaf1!important}
+input,textarea,select{border-radius:12px}
+footer{background:#392116}
+/* Page-length cookie stream: document-relative, with the animation already in progress on first visit */
+body{position:relative;}
+.cookie-floaters{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:1;}
+.cookie-floater{position:absolute;top:calc(100% + 130px);left:0;bottom:auto;width:clamp(42px,5.5vw,76px);height:auto;opacity:.88;filter:drop-shadow(0 5px 5px #57301818);animation:cookie-page-rise var(--duration,55s) linear infinite;animation-delay:var(--delay,-20s);will-change:top,transform;}
+/* Negative delays put the cookies at different points in their journey immediately, rather than all starting below the page. */
+.cookie-floater:nth-child(1){left:5%;--duration:58s;--delay:-31s;width:58px}
+.cookie-floater:nth-child(2){left:17%;--duration:72s;--delay:-53s;width:76px}
+.cookie-floater:nth-child(3){left:31%;--duration:64s;--delay:-18s;width:48px}
+.cookie-floater:nth-child(4){left:46%;--duration:78s;--delay:-61s;width:68px}
+.cookie-floater:nth-child(5){left:61%;--duration:61s;--delay:-39s;width:54px}
+.cookie-floater:nth-child(6){left:75%;--duration:70s;--delay:-24s;width:72px}
+.cookie-floater:nth-child(7){left:89%;--duration:66s;--delay:-47s;width:50px}
+@keyframes cookie-page-rise{0%{top:calc(100% + 130px);transform:translate3d(0,0,0) rotate(-18deg);opacity:0}10%{opacity:.78}50%{transform:translate3d(35px,0,0) rotate(18deg);opacity:.8}90%{opacity:.75}100%{top:-130px;transform:translate3d(-22px,0,0) rotate(48deg);opacity:0}}
+header,main,footer{position:relative;z-index:2}
+@media(max-width:760px){.cookie-floater:nth-child(2n){display:none}.cookie-floater{width:42px!important}}
+@media(prefers-reduced-motion:reduce){.cookie-floater{animation:none;display:none}}
+
+/* Compact, image-free JS Cookies layout */
+.hero{display:block;padding:38px 0 34px;text-align:center;max-width:850px;margin:0 auto}
+.hero:before{left:4%;top:25px}.hero:after{right:5%;bottom:15px}
+.hero .lead{margin:0 auto;max-width:650px}
+.hero-actions{justify-content:center;margin-top:19px}
+h1{font-size:clamp(2.55rem,5vw,4.2rem);margin:10px 0;letter-spacing:-2px}
+.section{padding:34px 0 42px}.section-head{margin-bottom:20px}
+.section-head h2{font-size:2.1rem;margin:6px 0}
+.section-head:after{margin-top:7px}
+.products{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product{position:relative;overflow:hidden;border-radius:17px;min-width:0}
+.product:before{content:'🍪';display:grid;place-items:center;height:88px;margin:12px 12px 0;border-radius:12px;background:radial-gradient(circle at 30% 35%,#f6d9a9,#e6b879 55%,#d59b61);font-size:48px;box-shadow:inset 0 0 0 1px #b77c4b30}
+.product:nth-child(2):before{content:'🤍🍪';background:linear-gradient(135deg,#f5e9d5,#e5c9a5)}
+.product:nth-child(3):before{content:'🍪';background:radial-gradient(circle,#f4d6a1,#dba35f)}
+.product:nth-child(4):before{content:'🍫🍪';background:linear-gradient(135deg,#d7a17b,#7b4a32)}
+.product-body{padding:14px 15px 16px}
+.product h3{font-size:1.08rem;line-height:1.2;margin-bottom:6px}
+.product p{font-size:.8rem;line-height:1.45;min-height:48px;margin-bottom:12px}
+.product-bottom{align-items:center;flex-wrap:wrap}.price{font-size:1rem}.add{font-size:.76rem;padding:9px 12px}
+.order-area{padding:38px 0}.order-grid{gap:22px}.order-copy h2{font-size:2.1rem;margin:5px 0}
+.order-box{padding:19px}.order-box h3{font-size:1.25rem;margin-bottom:10px}
+.cookie-floaters{display:none}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){nav{height:62px}.brand{font-size:1.35rem}.hero{padding:30px 0 25px}.hero:before,.hero:after{display:none}.products{gap:11px}.product:before{height:72px;font-size:39px;margin:9px 9px 0}.product-body{padding:12px}.product h3{font-size:.98rem}.product p{font-size:.76rem;min-height:56px}.product-bottom{gap:8px}.add{padding:8px 10px}.section{padding:28px 0 34px}.order-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -73,18 +135,14 @@ footer{background:var(--brown);color:#f9ead9;padding:32px 0;font: .85rem Arial,s
 <p class="lead">Welcome to JS Cookies — your home for delicious, chunky cookies. Pick your favourites and treat yourself to something freshly baked.</p>
 <div class="hero-actions"><a class="btn" href="#cookies">Explore the menu</a><a class="btn light" href="#ordering">How ordering works</a></div>
 </div>
-<div class="hero-photo">
-<img src="assets/classic-cookie.jpg" alt="Freshly baked chocolate chip cookies">
-<div class="photo-label">Baked for your happy moments ♡</div>
-</div>
 </section>
 <section class="section wrap" id="cookies">
 <div class="section-head"><div class="kicker">The good stuff</div><h2>Meet the cookies</h2><p>Choose your favourites and add them to your order.</p></div>
 <div class="products">
-<article class="product"><img src="assets/classic-cookie.jpg" alt="Classic chocolate chip cookies"><div class="product-body"><h3>Classic Choc Chip</h3><p>Golden, soft-centred cookies with milk chocolate chips.</p><div class="product-bottom"><span class="price">£1.55</span><button class="add" data-name="Classic Choc Chip" data-price="1.55">Add to order +</button></div></div></article>
-<article class="product"><img src="assets/white-chocolate-cookie.jpg" alt="White chocolate chip cookies"><div class="product-body"><h3>White Chocolate Chip</h3><p>Chunky cookies packed with sweet white chocolate chips.</p><div class="product-bottom"><span class="price">£1.79</span><button class="add" data-name="White Chocolate Chip" data-price="1.79">Add to order +</button></div></div></article>
-<article class="product"><img src="assets/mm-cookie.jpg" alt="M and M cookies"><div class="product-body"><h3>M&amp;M Cookie</h3><p>A colourful cookie filled with crunchy chocolate sweets.</p><div class="product-bottom"><span class="price">£1.59</span><button class="add" data-name="M&amp;M Cookie" data-price="1.59">Add to order +</button></div></div></article>
-<article class="product"><img src="assets/double-chocolate-cookie.jpg" alt="Double chocolate chunk cookies"><div class="product-body"><h3>Double Chunk Chocolate</h3><p>Rich cookies loaded with extra milk chocolate chunks.</p><div class="product-bottom"><span class="price">£1.99</span><button class="add" data-name="Double Chunk Chocolate" data-price="1.99">Add to order +</button></div></div></article>
+<article class="product"><div class="product-body"><h3>Classic Choc Chip</h3><p>Golden, soft-centred cookies with milk chocolate chips.</p><div class="product-bottom"><span class="price">£1.55</span><button class="add" data-name="Classic Choc Chip" data-price="1.55">Add to order +</button></div></div></article>
+<article class="product"><div class="product-body"><h3>White Chocolate Chip</h3><p>Chunky cookies packed with sweet white chocolate chips.</p><div class="product-bottom"><span class="price">£1.79</span><button class="add" data-name="White Chocolate Chip" data-price="1.79">Add to order +</button></div></div></article>
+<article class="product"><div class="product-body"><h3>M&amp;M Cookie</h3><p>A colourful cookie filled with crunchy chocolate sweets.</p><div class="product-bottom"><span class="price">£1.59</span><button class="add" data-name="M&amp;M Cookie" data-price="1.59">Add to order +</button></div></div></article>
+<article class="product"><div class="product-body"><h3>Double Chunk Chocolate</h3><p>Rich cookies loaded with extra milk chocolate chunks.</p><div class="product-bottom"><span class="price">£1.99</span><button class="add" data-name="Double Chunk Chocolate" data-price="1.99">Add to order +</button></div></div></article>
 </div>
 <p class="small" style="text-align:center">Prices shown are proposed menu prices. Confirm portion sizes, recipes and allergen information with an adult before taking orders.</p>
 </section>
@@ -106,7 +164,8 @@ footer{background:var(--brown);color:#f9ead9;padding:32px 0;font: .85rem Arial,s
 <div class="notice"><strong>Before taking public orders:</strong> Get an adult to help with food-business registration, food hygiene, allergen information, safe delivery arrangements and the final prices. Never publish a home address.</div>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><div><strong>JS COOKIES</strong><br><small>A little bit of cookie heaven.</small></div><small>Menu prices shown · Orders by arrangement</small></div></footer>
+<footer><div class="wrap foot"><div><strong>JS COOKIES</strong><br><small>A little bit of cookie heaven.</small></div><small>Menu prices shown · Orders by arrangement<br>Cookie artwork: OpenMoji, CC BY-SA 4.0</small></div></footer>
+<div class="cookie-floaters" aria-hidden="true"><span>🍪</span><span>✦</span><span>🍪</span><span>·</span><span>🍪</span></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const basket={};const money=n=>'£'+n.toFixed(2);
